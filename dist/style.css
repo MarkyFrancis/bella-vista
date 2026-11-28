@@ -144,4 +144,3 @@ textarea{font:inherit;width:100%;min-height:100px;padding:12px;border:1px solid 
 /* Room maintenance is visible in the schedule and room controls. */
 .calendar-maintenance,.legend-maintenance,.maintenance-indicator{background:#f7d9c6;color:#743811;font-weight:600}.maintenance-badge{display:inline-block;margin-left:10px;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:600}.maintenance-badge.is-maintenance{background:#f7d9c6;color:#743811}.maintenance-badge.is-available{background:#d8efdf;color:#155439}.maintenance-row p{margin:7px 0;font-size:13px}.maintenance-controls{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.maintenance-controls label{gap:4px}.maintenance-controls input{min-height:38px;padding:8px}.room-schedule-cards .maintenance-indicator{padding:8px}
 
-.calendar-maintenance-heading{background:#f7d9c6;color:#743811}
