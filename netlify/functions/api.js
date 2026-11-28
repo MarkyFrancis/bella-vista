@@ -33,8 +33,8 @@ async function mail(to,subject,message,html){
 }
 async function sendReceiptConfirmation(id){
  let claimed=await send('/rest/v1/rpc/claim_receipt_email','POST',{p_id:id});if(!Array.isArray(claimed))claimed=claimed?[claimed]:[];if(!claimed.length)return 'not_ready_or_already_sent';
- const a=claimed[0],amount=Number(a.receipt_email_amount).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
- const sent=await mail(a.customer_email,'Bella Vista payment confirmation',`Your receipt for appointment ${a.reference} has been reviewed. The spa recorded a payment of ₱${amount}. Appointment: ${services[a.service]?.name||'Spa experience'}, ${displayTime(a.start_at)}. Please contact the spa if you have any questions.`);
+ const a=claimed[0],emailContent=createEmail('payment',a);
+ const sent=await mail(a.customer_email,emailContent.subject,emailContent.text,emailContent.html);
  try{await send('/rest/v1/rpc/finish_receipt_email','POST',{p_id:id,p_claim:a.receipt_email_claim,p_sent:sent})}catch(error){console.error('Receipt email status update failed');return 'unknown'}
  return sent?'sent':'failed';
 }

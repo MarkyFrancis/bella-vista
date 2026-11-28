@@ -67,3 +67,5 @@ Apply `supabase/migrations/202611260002_receipt_email.sql` before deploying the 
 ## Branded staff invitations
 
 Supabase Auth sends invitations separately from customer emails. In the hosted Supabase dashboard, open Authentication → Emails → Templates → Invite user and paste the contents of `supabase/templates/invite.html` into the invitation body, with subject `You’re invited to Bella Vista Oasis Spa`. Save and test using a fictional or authorized test account. Keep `{{ .ConfirmationURL }}` unchanged; Supabase fills in the one-time invitation link. This repository file alone does not change the hosted Supabase template. The invitation contains no password. Customer email templates use `netlify/lib/email-templates.js` and include both HTML and plain-text versions.
+
+The payment confirmation email uses the same branded HTML and plain-text template as customer booking emails. For hosted Supabase password resets, paste `supabase/templates/recovery.html` into Authentication → Emails → Templates → Reset password, and keep `{{ .ConfirmationURL }}` unchanged. The hosted template must be configured separately; committing the file alone does not update Supabase.
