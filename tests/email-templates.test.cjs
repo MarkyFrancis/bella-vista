@@ -5,3 +5,5 @@ test('rescheduling includes the management link and cancellation states the canc
 test('receipt status is accurate if it has been reviewed or rejected',()=>{assert.match(createEmail('booking',{...appointment,receipt_status:'reviewed'},link).text,/reviewed by staff/);assert.match(createEmail('booking',{...appointment,receipt_status:'rejected'},link).text,/requires attention/)});
 
 test('the HTML email contains the public spa logo and readable fallback branding',()=>{const e=createEmail('booking',appointment,link);assert.ok(e.html.includes('https://bella-vista-spa.netlify.app/generated-images/logo-dark-color.png'));assert.match(e.text,/Bella Vista Oasis Spa/);assert.match(e.html,/alt="Bella Vista Oasis Spa"/)});
+
+test('payment email shows the recorded amount and remaining balance in HTML and text',()=>{for(const [amount,balance] of [[750,'₱50.00'],[800,'₱0.00'],[400,'₱400.00']]){const e=createEmail('payment',{...appointment,price:800,receipt_email_amount:amount});for(const body of [e.html,e.text]){assert.match(body,/Remaining balance/);assert.ok(body.includes(balance));assert.ok(!body.includes('PRIVATE-HEALTH-DETAIL'))}}});
