@@ -3,6 +3,7 @@
   functions = "netlify/functions"
 [functions]
   node_bundler = "esbuild"
+  included_files = ["dist/generated-images/logo-dark-color.png"]
 [[headers]]
   for = "/*"
   [headers.values]
