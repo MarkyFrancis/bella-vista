@@ -186,3 +186,13 @@ textarea{font:inherit;width:100%;min-height:100px;padding:12px;border:1px solid 
 
 /* Terms reminder */
 #booking-terms.terms-reminder{animation:terms-nudge .55s ease-in-out;box-shadow:0 0 0 3px rgba(178,139,79,.55);border-radius:3px}#terms-help.terms-warning{color:#8a4d20;font-weight:600}@keyframes terms-nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}@media(prefers-reduced-motion:reduce){#booking-terms.terms-reminder{animation:none}}
+
+/* Payment instructions */
+.payment-qr{display:flex;gap:20px;align-items:center;margin:20px 0;padding:20px;background:#eee7db;border:1px solid #d7c8b2}.payment-qr-copy{flex:1;min-width:0}.payment-qr h3{margin:0 0 8px;color:#263c30;font:1.5rem Georgia,serif}.payment-qr p{margin:0 0 12px;line-height:1.55;font-size:.9rem;color:#504c43}.payment-qr-copy a{font-size:.86rem;font-weight:600}.payment-qr-image{flex:0 0 150px;display:block;line-height:0}.payment-qr-image img{display:block;width:100%;height:auto;border:1px solid #b8a17a}@media(max-width:500px){.payment-qr{flex-direction:column;align-items:stretch}.payment-qr-image{flex:auto;align-self:center;width:min(100%,200px)}}
+
+.payment-qr-open{border:1px solid #263c30;background:#263c30;color:#fffaf1;padding:10px 16px;cursor:pointer}.payment-qr-dialog{width:min(90vw,450px);max-height:90vh;overflow:auto;border:1px solid #b8a17a;background:#f9f4eb;color:#292c25;padding:22px}.payment-qr-dialog::backdrop{background:rgba(14,24,17,.75)}.payment-qr-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.payment-qr-dialog h2{margin:0;color:#263c30;font:1.7rem Georgia,serif}.payment-qr-dialog p{font-size:.9rem;line-height:1.5}.payment-qr-dialog img{display:block;width:min(100%,340px);height:auto;margin:12px auto 0}.payment-qr-close{width:40px;height:40px;border:1px solid #a99576;background:transparent;font-size:1.5rem;cursor:pointer}
+
+/* Staff home link */
+.staff-page .staff-home-logo{display:inline-block;line-height:0;border-radius:4px}.staff-home-logo img{display:block;width:145px;height:auto}.staff-signed-in .staff-home-logo img{width:115px}@media(max-width:500px){.staff-home-logo img{width:125px}.staff-signed-in .staff-home-logo img{width:100px}}
+
+.staff-signed-in .page-shell button.staff-account-delete{border-color:#bd8882;color:#842c2c;background:#fff5f2}.staff-signed-in .page-shell button.staff-account-delete:hover{background:#f7e2dd}
